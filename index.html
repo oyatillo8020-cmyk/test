@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinamik Qatorlar Quiz — Kahoot</title>
+  <style>
+    :root {
+      --bg: #46178f;
+      --bg-dark: #25076b;
+      --card: rgba(255, 255, 255, 0.96);
+      --text: #1e1e2f;
+      --muted: #5a5a72;
+      --red: #e21b3c;
+      --red-dark: #b0122c;
+      --blue: #1368ce;
+      --blue-dark: #0c4d9c;
+      --yellow: #d89e00;
+      --yellow-dark: #a67900;
+      --green: #26890c;
+      --green-dark: #1c6609;
+      --purple: #6f2dbd;
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg) 0%, var(--bg-dark) 100%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 960px;
+      min-height: 600px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: var(--bg);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      color: var(--bg-dark);
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--bg);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--bg-dark);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--red-dark);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--blue-dark);
+    }
+
+    .btn-yellow {
+      background: var(--yellow);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--yellow-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--bg);
+      color: var(--bg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    .role-card {
+      background: #f6f4fb;
+      border: 2px solid #e3dcf5;
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 2px solid #d5cce8;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--bg);
+    }
+
+    .error-msg {
+      color: var(--red);
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #ece7f6;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      background: #ede7f6;
+      color: var(--bg-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .timer-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--bg);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(70, 23, 143, 0.35);
+      flex-shrink: 0;
+    }
+
+    .timer-circle.urgent {
+      background: var(--red);
+      animation: pulse 0.6s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    .question-box {
+      background: #f8f6fc;
+      border: 2px solid #e5ddf4;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .answers-grid {
+        grid-template-columns: 1fr;
+      }
+      .app {
+        padding: 18px;
+      }
+    }
+
+    .ans-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 20px 18px;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      transition: transform 0.1s ease, opacity 0.2s ease, box-shadow 0.15s ease;
+    }
+
+    .ans-btn:active { transform: scale(0.98); }
+    .ans-btn[data-idx="0"] { background: var(--red); box-shadow: 0 5px 0 var(--red-dark); }
+    .ans-btn[data-idx="1"] { background: var(--blue); box-shadow: 0 5px 0 var(--blue-dark); }
+    .ans-btn[data-idx="2"] { background: var(--yellow); box-shadow: 0 5px 0 var(--yellow-dark); }
+    .ans-btn[data-idx="3"] { background: var(--green); box-shadow: 0 5px 0 var(--green-dark); }
+
+    .ans-btn.selected {
+      outline: 4px solid #111;
+      transform: scale(1.01);
+    }
+
+    .ans-btn.dimmed {
+      opacity: 0.35;
+    }
+
+    .ans-btn.correct {
+      opacity: 1 !important;
+      outline: 5px solid #00e676;
+    }
+
+    .shape {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: #f0f4ff;
+      border-left: 6px solid var(--blue);
+      font-size: 0.98rem;
+      line-height: 1.45;
+    }
+
+    .feedback-box.ok {
+      background: #eaf9ed;
+      border-left-color: var(--green);
+    }
+
+    .feedback-box.bad {
+      background: #ffecee;
+      border-left-color: var(--red);
+    }
+
+    .admin-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .players-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .player-chip {
+      background: #ede7f6;
+      color: var(--bg-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kick-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e6e0f2;
+    }
+
+    th {
+      background: #f3effa;
+      color: var(--bg-dark);
+    }
+
+    .dist-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+      height: 120px;
+      align-items: end;
+      padding: 12px;
+      background: #f8f6fc;
+      border-radius: 14px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .bar-fill {
+      width: 100%;
+      max-width: 60px;
+      border-radius: 8px 8px 0 0;
+      min-height: 4px;
+      transition: height 0.3s ease;
+    }
+
+    .podium {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 16px;
+      margin: 28px 0;
+      min-height: 220px;
+    }
+
+    .podium-step {
+      width: 140px;
+      border-radius: 14px 14px 0 0;
+      color: #fff;
+      text-align: center;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .podium-1 { height: 200px; background: linear-gradient(180deg, #f9c80e, #d89e00); order: 2; }
+    .podium-2 { height: 155px; background: linear-gradient(180deg, #9aa5b1, #616e7c); order: 1; }
+    .podium-3 { height: 125px; background: linear-gradient(180deg, #cd7f32, #8c521b); order: 3; }
+
+    .podium-rank { font-size: 2rem; font-weight: 900; }
+    .podium-name { font-size: 1rem; font-weight: 700; word-break: break-word; margin-top: 6px; }
+    .podium-score { font-size: 0.9rem; opacity: 0.95; margin-top: 4px; }
+
+    canvas#confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="app">
+    <!-- 1. ROLE / LOGIN VIEW -->
+    <section id="viewRole">
+      <h1>🎯 Dinamik Qatorlar Quiz</h1>
+      <p class="subtitle">«Dinamik qatorlarni qayta ishlash va tahlil qilish uslubiy asoslari» — 20 ta savol</p>
+
+      <div class="card-grid">
+        <div class="role-card">
+          <h2>👨‍🎓 O'quvchi sifatida kirish</h2>
+          <input type="text" id="joinPin" placeholder="Xona PIN kodi (masalan: 777888)" value="777888" />
+          <input type="text" id="joinName" placeholder="Ismingizni kiriting..." maxlength="24" />
+          <div class="error-msg" id="joinError"></div>
+          <button class="btn btn-green" onclick="joinAsStudent()">O'yinga qo'shilish</button>
+        </div>
+
+        <div class="role-card">
+          <h2>👨‍🏫 Admin paneli</h2>
+          <input type="text" id="adminUser" placeholder="Admin nomi (Login)" autocomplete="off" />
+          <input type="password" id="adminPass" placeholder="Parol" autocomplete="off" />
+          <div class="error-msg" id="adminError"></div>
+          <button class="btn btn-primary" onclick="loginAsAdmin()">Admin sifatida kirish</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STUDENT LOBBY -->
+    <section id="viewStudentLobby" class="hidden">
+      <div class="topbar">
+        <span class="badge" id="studentRoomBadge">Xona: 777888</span>
+        <span class="badge" id="studentNameBadge">O'quvchi</span>
+      </div>
+      <div style="text-align:center; padding: 48px 16px;">
+        <h2>⏳ O'yin boshlanishini kutyapmiz...</h2>
+        <p class="subtitle" style="margin-top:10px;">O'qituvchi (Admin) <b>START</b> bosgandan so'ng savollar avtomatik boshlanadi.</p>
+        <div class="players-list" id="studentLobbyPlayers" style="justify-content:center; margin-top:24px;"></div>
+        <button class="btn btn-outline" style="margin-top:28px;" onclick="leaveGame()">Chiqish</button>
+      </div>
+    </section>
+
+    <!-- 3. STUDENT QUESTION VIEW -->
+    <section id="viewStudentQuiz" class="hidden">
+      <div class="topbar">
+        <div>
+          <span class="badge" id="sQProgress">Savol 1 / 20</span>
+          <span class="badge" id="sScoreBadge">0 ball</span>
+          <span class="badge" id="sStreakBadge">🔥 0</span>
+        </div>
+        <div class="timer-circle" id="sTimer">20</div>
+      </div>
+
+      <div class="question-box" id="sQuestionText"></div>
+
+      <div class="answers-grid" id="sAnswersGrid"></div>
+
+      <div class="feedback-box hidden" id="sFeedback"></div>
+    </section>
+
+    <!-- 4. ADMIN PANEL VIEW -->
+    <section id="viewAdmin" class="hidden">
+      <div class="topbar">
+        <div>
+          <span class="badge">👑 Admin: oyatillo</span>
+          <span class="badge" id="aRoomBadge">Xona: 777888</span>
+          <span class="badge" id="aStateBadge">Holat: Kutilmoqda</span>
+        </div>
+        <button class="btn btn-outline" onclick="leaveGame()">Chiqish</button>
+      </div>
+
+      <div class="admin-controls">
+        <button class="btn btn-green" id="btnStart" onclick="adminStart()">▶️ Boshlash</button>
+        <button class="btn btn-yellow" id="btnReveal" onclick="adminReveal()">⏹️ To'xtatish va Javob</button>
+        <button class="btn btn-blue" id="btnNext" onclick="adminNext()">⏭️ Keyingi savol</button>
+        <button class="btn btn-primary" id="btnEnd" onclick="adminEnd()">🏆 Yakunlash</button>
+        <button class="btn btn-red" id="btnReset" onclick="adminReset()">🔄 Qayta tiklash</button>
+      </div>
+
+      <div id="adminLobbyPanel">
+        <h2>Qo'shilgan o'quvchilar (<span id="aPlayerCount">0</span>)</h2>
+        <div class="players-list" id="aPlayersList"></div>
+      </div>
+
+      <div id="adminQuestionPanel" class="hidden">
+        <div class="topbar" style="border:none; padding-bottom:0; margin-bottom:8px;">
+          <span class="badge" id="aQProgress">Savol 1 / 20</span>
+          <span class="badge" id="aAnsweredCount">Javob berganlar: 0 / 0</span>
+          <div class="timer-circle" id="aTimer">20</div>
+        </div>
+        <div class="question-box" id="aQuestionText"></div>
+        <div class="dist-bars" id="aDistBars"></div>
+        <div class="feedback-box hidden" id="aExplanationBox"></div>
+      </div>
+
+      <h2 style="margin-top:16px;">📊 Top Reyting</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>O'quvchi</th>
+            <th>To'g'ri</th>
+            <th>Seriya</th>
+            <th>Ball</th>
+          </tr>
+        </thead>
+        <tbody id="aLeaderboardBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 5. PODIUM / FINAL VIEW -->
+    <section id="viewPodium" class="hidden">
+      <h1>🏆 Yakuniy Natijalar</h1>
+      <p class="subtitle">«Dinamik qatorlarni qayta ishlash va tahlil qilish uslubiy asoslari»</p>
+
+      <div class="podium" id="podiumContainer"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>O'rin</th>
+            <th>O'quvchi</th>
+            <th>To'g'ri javob</th>
+            <th>Jami ball</th>
+          </tr>
+        </thead>
+        <tbody id="finalLeaderboardBody"></tbody>
+      </table>
+
+      <div style="text-align:center; margin-top:24px;">
+        <button class="btn btn-primary" onclick="leaveGame()">Bosh sahifaga qaytish</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ===================== 20 TA SAVOL =====================
+    const QUESTIONS = [
+      {
+        q: "Dinamik qator (vaqt qatori) nima?",
+        options: [
+          "Hodisa ko'rsatkichlarining vaqt bo'yicha ketma-ket joylashtirilgan qiymatlari",
+          "Bir vaqtda turli hududlardan olingan ma'lumotlar to'plami",
+          "Faqat foizlarda ifodalangan statistik jadval",
+          "Tasodifiy tartibda yig'ilgan so'rovnoma natijalari"
+        ],
+        correct: 0,
+        exp: "Dinamik qator hodisaning vaqt o'tishi bilan o'zgarishini xronologik ketma-ketlikda aks ettiradi."
+      },
+      {
+        q: "Ma'lum bir vaqt momentiga (sanasiga) oid qiymatlarni aks ettiruvchi qator nima deyiladi?",
+        options: [
+          "Interval qator",
+          "Moment qator",
+          "Nisbiy qator",
+          "O'rtacha qator"
+        ],
+        correct: 1,
+        exp: "Moment qator aniq bir sanadagi (masalan, 1-yanvar holatiga) ko'rsatkichlarni beradi."
+      },
+      {
+        q: "Bir yil yoki bir oy davomidagi jami ko'rsatkichlarni aks ettiruvchi qator qaysi?",
+        options: [
+          "Moment qator",
+          "Diskret qator",
+          "Interval qator",
+          "Balans qator"
+        ],
+        correct: 2,
+        exp: "Interval qator ma'lum vaqt oralig'i (kun, oy, yil) davomida to'plangan qiymatlarni bildiradi."
+      },
+      {
+        q: "Dinamik qatorning klassik dekompozitsiyasidagi 4 ta asosiy komponent qaysilar?",
+        options: [
+          "Trend, mavsumiylik, sikliklik, tasodifiy tebranish",
+          "O'rtacha, mediana, moda, dispersiya",
+          "Korrelyatsiya, regressiya, elastiklik, indeks",
+          "Reja, fakt, farq, foiz"
+        ],
+        correct: 0,
+        exp: "Vaqt qatori trend (T), mavsumiylik (S), sikliklik (C) va tasodifiy (I) komponentlardan tashkil topadi."
+      },
+      {
+        q: "Mutlaq o'sish (Δy) qanday hisoblanadi?",
+        options: [
+          "y_i / y_0",
+          "y_i - y_bazis (yoki y_i - y_{i-1})",
+          "(y_i / y_0) * 100",
+          "y_i * y_{i-1}"
+        ],
+        correct: 1,
+        exp: "Mutlaq o'sish joriy darajadan bazis yoki oldingi darajani ayirish orqali topiladi."
+      },
+      {
+        q: "O'sish koeffitsiyenti (K_o) qanday aniqlanadi?",
+        options: [
+          "y_i - y_{i-1}",
+          "y_i / y_{i-1} (yoki y_i / y_0)",
+          "(y_i - y_{i-1}) / 100",
+          "y_i + y_{i-1}"
+        ],
+        correct: 1,
+        exp: "O'sish koeffitsiyenti joriy darajaning oldingi yoki bazis darajaga nisbatidir."
+      },
+      {
+        q: "O'sish sur'ati bilan qo'shimcha o'sish sur'ati o'rtasidagi bog'lanish qanday?",
+        options: [
+          "Qo'shimcha o'sish sur'ati = O'sish sur'ati + 100%",
+          "Qo'shimcha o'sish sur'ati = O'sish sur'ati - 100%",
+          "Qo'shimcha o'sish sur'ati = O'sish sur'ati * 2",
+          "Bog'lanish yo'q"
+        ],
+        correct: 1,
+        exp: "Qo'shimcha o'sish sur'ati (%) o'sish sur'atidan 100% ayirib topiladi."
+      },
+      {
+        q: "1% qo'shimcha o'sishning mutlaq qiymati (A) qanday topiladi?",
+        options: [
+          "y_{i-1} / 100",
+          "y_i / 100",
+          "Δy * 100",
+          "y_i - 100"
+        ],
+        correct: 0,
+        exp: "1% qo'shimcha o'sishning mutlaq qiymati oldingi darajaning 1 foiziga (y_{i-1} / 100) teng."
+      },
+      {
+        q: "Additiv modelda vaqt qatori komponentlari qanday bog'lanadi?",
+        options: [
+          "Y = T * S * C * I",
+          "Y = T + S + C + I",
+          "Y = T / S + I",
+          "Y = (T + S) * I"
+        ],
+        correct: 1,
+        exp: "Additiv modelda mavsumiy va boshqa tebranishlar trendga qo'shiladi: Y = T + S + C + I."
+      },
+      {
+        q: "Multiplikativ model qachon qo'llaniladi?",
+        options: [
+          "Mavsumiy tebranishlar amplitudasi o'zgarmas bo'lsa",
+          "Mavsumiy tebranishlar trend darajasiga proporsional o'zgarsa",
+          "Ma'lumotlarda faqat 2 ta nuqta bo'lsa",
+          "Trend umuman bo'lmasa"
+        ],
+        correct: 1,
+        exp: "Multiplikativ model (Y = T * S * C * I) tebranishlar ko'lami trend o'sishi bilan kattalashganda ishlatiladi."
+      },
+      {
+        q: "Sirpanuvchi o'rtacha usulining asosiy maqsadi nima?",
+        options: [
+          "Ma'lumotlar sonini ko'paytirish",
+          "Tasodifiy tebranishlarni tekislab, trendni ajratib ko'rsatish",
+          "Eng katta qiymatni topish",
+          "Dispersiyani nolga tenglashtirish"
+        ],
+        correct: 1,
+        exp: "Sirpanuvchi o'rtacha qisqa muddatli shovqinlarni tekislaydi va asosiy yo'nalishni ko'rsatadi."
+      },
+      {
+        q: "ENKUs (Eng Kichik Kvadratlar Usuli) qanday shartga asoslanadi?",
+        options: [
+          "Qoldiqlar yig'indisini maksimallashtirish",
+          "Qoldiqlar kvadratlari yig'indisini minimallashtirish",
+          "Eng katta xatolikni e'tibordan chetda qoldirish",
+          "Barcha qiymatlarni tenglashtirish"
+        ],
+        correct: 1,
+        exp: "ENKUs kuzatilgan va model qiymatlari orasidagi farqlar kvadratlari yig'indisini minimal qiladi."
+      },
+      {
+        q: "Statsionar vaqt qatorining asosiy belgisi nima?",
+        options: [
+          "O'rtacha qiymat va dispersiya vaqt bo'yicha o'zgarmas bo'ladi",
+          "Faqat o'sib boruvchi trendga ega bo'ladi",
+          "Faqat musbat qiymatlardan iborat bo'ladi",
+          "Har yili 10% ga oshib boradi"
+        ],
+        correct: 0,
+        exp: "Statsionar qatorda o'rtacha, dispersiya va avtokovariatsiya vaqt siljishiga bog'liq bo'lmaydi."
+      },
+      {
+        q: "Nostatsionar qatorni statsionar holatga keltirishda eng ko'p qaysi usul ishlatiladi?",
+        options: [
+          "Differentsiallash (birinchi yoki ikkinchi ayirmalarni olish)",
+          "Ma'lumotlarni tartibsiz aralashtirish",
+          "Faqat oxirgi qiymatni qoldirish",
+          "Barcha sonlarni 10 ga ko'paytirish"
+        ],
+        correct: 0,
+        exp: "Ketma-ket ayirmalar (Δy_t = y_t - y_{t-1}) olish trendni yo'qotib, qatorni statsionar qiladi."
+      },
+      {
+        q: "Avtokorrelyatsiya nimani o'lchaydi?",
+        options: [
+          "Ikki xil ko'rsatkich orasidagi bog'lanishni",
+          "Vaqt qatorining o'zining o'tgan qiymatlari (laglari) bilan bog'lanishini",
+          "O'rtacha kvadratik chetlanishni",
+          "Mavsumiy indeks yig'indisini"
+        ],
+        correct: 1,
+        exp: "Avtokorrelyatsiya y_t va y_{t-k} qiymatlari orasidagi chiziqli bog'lanish darajasini ko'rsatadi."
+      },
+      {
+        q: "Qatorning statsionarligini tekshirishda qaysi statistik test mashhur?",
+        options: [
+          "Kengaytirilgan Dikki-Fuller (ADF) testi",
+          "Pifagor teoremasi",
+          "Gaus-Jordan usuli",
+          "Simpson formulasi"
+        ],
+        correct: 0,
+        exp: "ADF (Augmented Dickey-Fuller) testi birlik ildiz (unit root) mavjudligini va statsionarlikni tekshiradi."
+      },
+      {
+        q: "Dinamik qatorlarni taqqoslama holatga keltirish nimani anglatadi?",
+        options: [
+          "Turli o'lchov birliklari, narxlar yoki hudud chegaralarini bir xil bazaga keltirish",
+          "Qatorni grafikda chizmaslik",
+          "Faqat o'tgan yilgi ma'lumotlarni o'chirish",
+          "Barcha qiymatlarni nolga tenglashtirish"
+        ],
+        correct: 0,
+        exp: "Taqqoslama holat (masalan, doimiy narxlarga o'tish) noto'g'ri xulosalarning oldini oladi."
+      },
+      {
+        q: "Interval qator uchun o'rtacha daraja qanday hisoblanadi?",
+        options: [
+          "Oddiy arifmetik o'rtacha formula bilan",
+          "Xronologik o'rtacha formula bilan",
+          "Geometrik ko'paytma bilan",
+          "Faqat eng katta va eng kichik qiymat farqi bilan"
+        ],
+        correct: 0,
+        exp: "Teng intervalli interval qatorlarda o'rtacha daraja oddiy arifmetik o'rtacha (Σy / n) orqali topiladi."
+      },
+      {
+        q: "Teng vaqt oraliqli moment qator uchun o'rtacha daraja qanday topiladi?",
+        options: [
+          "Xronologik o'rtacha formula bilan",
+          "Oddiy arifmetik o'rtacha bilan",
+          "Harmonik o'rtacha bilan",
+          "Mediana yordamida"
+        ],
+        correct: 0,
+        exp: "Moment qatorda birinchi va oxirgi qiymatlar yarmi olinib, qolganlari bilan qo'shilib (n-1) ga bo'linadi."
+      },
+      {
+        q: "Ekstrapolyatsiya deganda nima tushuniladi?",
+        options: [
+          "Aniqlangan qonuniyat asosida qatorning kelajakdagi qiymatlarini prognoz qilish",
+          "Qator ichidagi tushib qolgan nuqtani to'ldirish",
+          "Ma'lumotlarni guruhlarga ajratish",
+          "Xatoliklarni ataylab qo'shish"
+        ],
+        correct: 0,
+        exp: "Ekstrapolyatsiya — mavjud trend va model asosida kuzatilgan davrdan tashqariga (kelajakka) prognoz berish."
+      }
+    ];
+
+    const SHAPES = ["▲", "◆", "●", "■"];
+    const COLORS = ["#e21b3c", "#1368ce", "#d89e00", "#26890c"];
+    const QUESTION_TIME = 20;
+
+    // ===================== WEB AUDIO API =====================
+    let audioCtx = null;
+    function playTone(freq, dur = 0.12, type = "sine", vol = 0.08) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = vol;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+    const sfxClick = () => playTone(520, 0.07, "triangle", 0.07);
+    const sfxCorrect = () => { playTone(587, 0.1, "sine", 0.09); setTimeout(() => playTone(880, 0.18, "sine", 0.09), 90); };
+    const sfxWrong = () => { playTone(240, 0.18, "sawtooth", 0.06); };
+    const sfxTick = () => playTone(900, 0.04, "square", 0.03);
+
+    // ===================== REAL-TIME SYNC (BroadcastChannel + localStorage) =====================
+    const ROOM_KEY = "kahoot_dq_room_777888";
+    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(ROOM_KEY) : null;
+
+    function defaultState() {
+      return {
+        pin: "777888",
+        phase: "lobby", // lobby | question | reveal | podium
+        qIndex: 0,
+        questionStartedAt: 0,
+        players: {}, // id: { id, name, score, correctCount, streak, answers: { [qIdx]: { idx, isCorrect, pts } } }
+        updatedAt: Date.now()
+      };
+    }
+
+    let state = loadState();
+    let role = null; // "admin" | "student"
+    let myId = null;
+    let timerInterval = null;
+    let lastRenderedKey = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(ROOM_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return defaultState();
+    }
+
+    function saveAndBroadcast() {
+      state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(ROOM_KEY, JSON.stringify(state));
+      } catch (e) {}
+      if (bc) bc.postMessage({ type: "STATE_UPDATE", state });
+      render();
+    }
+
+    if (bc) {
+      bc.onmessage = (ev) => {
+        if (ev.data && ev.data.type === "STATE_UPDATE") {
+          state = ev.data.state;
+          render();
+        }
+      };
+    }
+
+    window.addEventListener("storage", (ev) => {
+      if (ev.key === ROOM_KEY && ev.newValue) {
+        try {
+          state = JSON.parse(ev.newValue);
+          render();
+        } catch (e) {}
+      }
+    });
+
+    // ===================== AUTH & NAVIGATION =====================
+    function showView(id) {
+      ["viewRole", "viewStudentLobby", "viewStudentQuiz", "viewAdmin", "viewPodium"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+    }
+
+    function joinAsStudent() {
+      const pin = document.getElementById("joinPin").value.trim();
+      const name = document.getElementById("joinName").value.trim();
+      const err = document.getElementById("joinError");
+      err.textContent = "";
+
+      if (pin !== state.pin) {
+        err.textContent = "Noto'g'ri xona PIN kodi!";
+        return;
+      }
+      if (!name) {
+        err.textContent = "Iltimos, ismingizni kiriting!";
+        return;
+      }
+
+      role = "student";
+      myId = "p_" + Math.random().toString(36).slice(2, 9);
+      state.players[myId] = {
+        id: myId,
+        name,
+        score: 0,
+        correctCount: 0,
+        streak: 0,
+        answers: {}
+      };
+      sfxClick();
+      saveAndBroadcast();
+    }
+
+    function loginAsAdmin() {
+      const user = document.getElementById("adminUser").value.trim();
+      const pass = document.getElementById("adminPass").value.trim();
+      const err = document.getElementById("adminError");
+      err.textContent = "";
+
+      if (user === "oyatillo" && pass === "1234") {
+        role = "admin";
+        sfxClick();
+        render();
+      } else {
+        err.textContent = "Login yoki parol noto'g'ri!";
+        sfxWrong();
+      }
+    }
+
+    function leaveGame() {
+      if (role === "student" && myId && state.players[myId] && state.phase === "lobby") {
+        delete state.players[myId];
+        saveAndBroadcast();
+      }
+      role = null;
+      myId = null;
+      stopTimerLoop();
+      document.getElementById("adminPass").value = "";
+      showView("viewRole");
+    }
+
+    // ===================== ADMIN ACTIONS =====================
+    function adminStart() {
+      state.phase = "question";
+      state.qIndex = 0;
+      state.questionStartedAt = Date.now();
+      sfxClick();
+      saveAndBroadcast();
+    }
+
+    function adminReveal() {
+      if (state.phase !== "question") return;
+      state.phase = "reveal";
+      sfxClick();
+      saveAndBroadcast();
+    }
+
+    function adminNext() {
+      if (state.qIndex + 1 >= QUESTIONS.length) {
+        adminEnd();
+        return;
+      }
+      state.qIndex += 1;
+      state.phase = "question";
+      state.questionStartedAt = Date.now();
+      sfxClick();
+      saveAndBroadcast();
+    }
+
+    function adminEnd() {
+      state.phase = "podium";
+      sfxCorrect();
+      saveAndBroadcast();
+    }
+
+    function adminReset() {
+      state = defaultState();
+      sfxClick();
+      saveAndBroadcast();
+    }
+
+    function kickPlayer(pid) {
+      delete state.players[pid];
+      sfxClick();
+      saveAndBroadcast();
+    }
+
+    // ===================== STUDENT ANSWER =====================
+    function submitAnswer(idx) {
+      if (role !== "student" || state.phase !== "question") return;
+      const p = state.players[myId];
+      if (!p || p.answers[state.qIndex]) return;
+
+      const q = QUESTIONS[state.qIndex];
+      const elapsed = Math.min(QUESTION_TIME, (Date.now() - state.questionStartedAt) / 1000);
+      const timeLeft = Math.max(0, QUESTION_TIME - elapsed);
+      const isCorrect = idx === q.correct;
+
+      let pts = 0;
+      if (isCorrect) {
+        const speedBonus = Math.round((timeLeft / QUESTION_TIME) * 500);
+        const streakBonus = p.streak * 100;
+        pts = 500 + speedBonus + streakBonus;
+        p.score += pts;
+        p.correctCount += 1;
+        p.streak += 1;
+        sfxCorrect();
+      } else {
+        p.streak = 0;
+        sfxWrong();
+      }
+
+      p.answers[state.qIndex] = { idx, isCorrect, pts };
+      saveAndBroadcast();
+    }
+
+    // ===================== TIMER LOOP =====================
+    function startTimerLoop() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (state.phase !== "question") return;
+        const elapsed = (Date.now() - state.questionStartedAt) / 1000;
+        const left = Math.max(0, Math.ceil(QUESTION_TIME - elapsed));
+
+        const sTimer = document.getElementById("sTimer");
+        const aTimer = document.getElementById("aTimer");
+        if (sTimer) {
+          sTimer.textContent = left;
+          sTimer.classList.toggle("urgent", left <= 5);
+        }
+        if (aTimer) {
+          aTimer.textContent = left;
+          aTimer.classList.toggle("urgent", left <= 5);
+        }
+        if (left <= 5 && left > 0 && role === "student") {
+          sfxTick();
+        }
+        if (left === 0 && role === "admin") {
+          adminReveal();
+        }
+      }, 250);
+    }
+
+    function stopTimerLoop() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    // ===================== RENDER =====================
+    function getSortedPlayers() {
+      return Object.values(state.players).sort((a, b) => b.score - a.score || b.correctCount - a.correctCount);
+    }
+
+    function render() {
+      if (!role) {
+        showView("viewRole");
+        stopTimerLoop();
+        return;
+      }
+
+      if (role === "student" && !state.players[myId]) {
+        role = null;
+        myId = null;
+        showView("viewRole");
+        document.getElementById("joinError").textContent = "Siz o'yindan chiqarildingiz.";
+        return;
+      }
+
+      if (state.phase === "podium") {
+        stopTimerLoop();
+        renderPodium();
+        showView("viewPodium");
+        return;
+      }
+
+      if (role === "admin") {
+        renderAdmin();
+        showView("viewAdmin");
+      } else {
+        if (state.phase === "lobby") {
+          renderStudentLobby();
+          showView("viewStudentLobby");
+        } else {
+          renderStudentQuiz();
+          showView("viewStudentQuiz");
+        }
+      }
+
+      if (state.phase === "question") startTimerLoop();
+      else stopTimerLoop();
+    }
+
+    function renderStudentLobby() {
+      const p = state.players[myId];
+      document.getElementById("studentRoomBadge").textContent = "Xona: " + state.pin;
+      document.getElementById("studentNameBadge").textContent = p ? p.name : "";
+      const list = document.getElementById("studentLobbyPlayers");
+      list.innerHTML = Object.values(state.players)
+        .map(pl => `<span class="player-chip">👤 ${escapeHtml(pl.name)}</span>`)
+        .join("");
+    }
+
+    function renderStudentQuiz() {
+      const p = state.players[myId];
+      const q = QUESTIONS[state.qIndex];
+      const myAns = p.answers[state.qIndex];
+
+      document.getElementById("sQProgress").textContent = `Savol ${state.qIndex + 1} / ${QUESTIONS.length}`;
+      document.getElementById("sScoreBadge").textContent = `${p.score} ball`;
+      document.getElementById("sStreakBadge").textContent = `🔥 ${p.streak}`;
+      document.getElementById("sQuestionText").textContent = q.q;
+
+      const grid = document.getElementById("sAnswersGrid");
+      const key = `${state.qIndex}_${state.phase}_${myAns ? myAns.idx : "none"}`;
+      if (lastRenderedKey !== key) {
+        lastRenderedKey = key;
+        grid.innerHTML = q.options.map((opt, idx) => {
+          let cls = "ans-btn";
+          if (myAns && myAns.idx === idx) cls += " selected";
+          if (state.phase === "reveal") {
+            if (idx === q.correct) cls += " correct";
+            else cls += " dimmed";
+          } else if (myAns && myAns.idx !== idx) {
+            cls += " dimmed";
+          }
+          const disabled = state.phase === "reveal" || !!myAns ? "disabled" : "";
+          return `<button class="${cls}" data-idx="${idx}" ${disabled} onclick="submitAnswer(${idx})">
+            <span class="shape">${SHAPES[idx]}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>`;
+        }).join("");
+      }
+
+      const fb = document.getElementById("sFeedback");
+      if (state.phase === "reveal") {
+        fb.classList.remove("hidden", "ok", "bad");
+        if (myAns && myAns.isCorrect) {
+          fb.classList.add("ok");
+          fb.innerHTML = `✅ <b>To'g'ri! (+${myAns.pts} ball)</b><br>${escapeHtml(q.exp)}`;
+        } else {
+          fb.classList.add("bad");
+          fb.innerHTML = `❌ <b>${myAns ? "Noto'g'ri javob." : "Vaqt tugadi!"}</b> To'g'ri javob: <b>${escapeHtml(q.options[q.correct])}</b><br>${escapeHtml(q.exp)}`;
+        }
+      } else if (myAns) {
+        fb.classList.remove("hidden", "ok", "bad");
+        fb.innerHTML = `⏳ Javobingiz qabul qilindi! Admin natijani e'lon qilishini kuting...`;
+      } else {
+        fb.classList.add("hidden");
+      }
+    }
+
+    function renderAdmin() {
+      const players = getSortedPlayers();
+      document.getElementById("aRoomBadge").textContent = "Xona: " + state.pin;
+      const stateLabels = { lobby: "Kutilmoqda", question: "Savol ketmoqda", reveal: "Javob ko'rsatildi", podium: "Yakunlandi" };
+      document.getElementById("aStateBadge").textContent = "Holat: " + stateLabels[state.phase];
+      document.getElementById("aPlayerCount").textContent = players.length;
+
+      document.getElementById("aPlayersList").innerHTML = players.length
+        ? players.map(pl => `<span class="player-chip">👤 ${escapeHtml(pl.name)} <button class="kick-btn" title="Chiqarish" onclick="kickPlayer('${pl.id}')">×</button></span>`).join("")
+        : `<span style="color:var(--muted);">Hozircha hech kim qo'shilmadi...</span>`;
+
+      document.getElementById("btnStart").disabled = state.phase !== "lobby";
+      document.getElementById("btnReveal").disabled = state.phase !== "question";
+      document.getElementById("btnNext").disabled = state.phase !== "reveal";
+
+      const isLobby = state.phase === "lobby";
+      document.getElementById("adminLobbyPanel").classList.toggle("hidden", !isLobby);
+      document.getElementById("adminQuestionPanel").classList.toggle("hidden", isLobby);
+
+      if (!isLobby) {
+        const q = QUESTIONS[state.qIndex];
+        document.getElementById("aQProgress").textContent = `Savol ${state.qIndex + 1} / ${QUESTIONS.length}`;
+        document.getElementById("aQuestionText").textContent = q.q;
+
+        const counts = [0, 0, 0, 0];
+        let answered = 0;
+        players.forEach(pl => {
+          const a = pl.answers[state.qIndex];
+          if (a) {
+            counts[a.idx] += 1;
+            answered += 1;
+          }
+        });
+        document.getElementById("aAnsweredCount").textContent = `Javob berganlar: ${answered} / ${players.length}`;
+
+        const maxC = Math.max(1, ...counts);
+        document.getElementById("aDistBars").innerHTML = counts.map((c, i) => {
+          const h = Math.round((c / maxC) * 75) + 6;
+          return `<div class="bar-col">
+            <strong>${c}</strong>
+            <div class="bar-fill" style="height:${h}px; background:${COLORS[i]};"></div>
+            <span>${SHAPES[i]}</span>
+          </div>`;
+        }).join("");
+
+        const expBox = document.getElementById("aExplanationBox");
+        if (state.phase === "reveal") {
+          expBox.classList.remove("hidden");
+          expBox.classList.add("ok");
+          expBox.innerHTML = `✅ To'g'ri javob: <b>${SHAPES[q.correct]} ${escapeHtml(q.options[q.correct])}</b><br>${escapeHtml(q.exp)}`;
+        } else {
+          expBox.classList.add("hidden");
+        }
+      }
+
+      document.getElementById("aLeaderboardBody").innerHTML = players.length
+        ? players.map((pl, idx) => `<tr>
+            <td><b>${idx + 1}</b></td>
+            <td>${escapeHtml(pl.name)}</td>
+            <td>${pl.correctCount} / ${QUESTIONS.length}</td>
+            <td>🔥 ${pl.streak}</td>
+            <td><b>${pl.score}</b></td>
+          </tr>`).join("")
+        : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">O'quvchilar ro'yxati bo'sh</td></tr>`;
+    }
+
+    function renderPodium() {
+      const players = getSortedPlayers();
+      const top3 = [players[0], players[1], players[2]];
+      const classes = ["podium-1", "podium-2", "podium-3"];
+      document.getElementById("podiumContainer").innerHTML = top3.map((pl, i) => {
+        if (!pl) return "";
+        return `<div class="podium-step ${classes[i]}">
+          <div class="podium-rank">${i + 1}</div>
+          <div class="podium-name">${escapeHtml(pl.name)}</div>
+          <div class="podium-score">${pl.score} ball</div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("finalLeaderboardBody").innerHTML = players.map((pl, i) => `<tr>
+        <td><b>${i + 1}</b></td>
+        <td>${escapeHtml(pl.name)}</td>
+        <td>${pl.correctCount} / ${QUESTIONS.length}</td>
+        <td><b>${pl.score}</b></td>
+      </tr>`).join("");
+
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        r: Math.random() * 6 + 4,
+        c: COLORS[Math.floor(Math.random() * COLORS.length)],
+        vy: Math.random() * 3 + 2,
+        vx: Math.random() * 2 - 1
+      }));
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        });
+        if (++frame < 220) requestAnimationFrame(draw);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      draw();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    render();
+  </script>
+</body>
+</html>
