@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dinamik Qatorlar Quiz — Kahoot</title>
+  <title>Iqtisodiy Siyosat: Demografik Siyosat Quiz</title>
   <style>
     :root {
       --bg: #46178f;
@@ -19,7 +19,6 @@
       --yellow-dark: #a67900;
       --green: #26890c;
       --green-dark: #1c6609;
-      --purple: #6f2dbd;
       --radius: 16px;
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
@@ -56,29 +55,11 @@
       flex-direction: column;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
-    h1 {
-      font-size: 1.9rem;
-      color: var(--bg);
-      text-align: center;
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: 1.4rem;
-      color: var(--bg-dark);
-      margin-bottom: 12px;
-    }
-
-    .subtitle {
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 24px;
-      font-size: 1rem;
-    }
+    h1 { font-size: 1.9rem; color: var(--bg); text-align: center; margin-bottom: 8px; }
+    h2 { font-size: 1.4rem; color: var(--bg-dark); margin-bottom: 12px; }
+    .subtitle { text-align: center; color: var(--muted); margin-bottom: 24px; font-size: 1rem; }
 
     .btn {
       border: none;
@@ -94,55 +75,16 @@
       gap: 8px;
     }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn:hover { filter: brightness(1.06); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 
-    .btn:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-primary {
-      background: var(--bg);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--bg-dark);
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--green-dark);
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--red-dark);
-    }
-
-    .btn-blue {
-      background: var(--blue);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--blue-dark);
-    }
-
-    .btn-yellow {
-      background: var(--yellow);
-      color: #fff;
-      box-shadow: 0 4px 0 var(--yellow-dark);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 2px solid var(--bg);
-      color: var(--bg);
-    }
+    .btn-primary { background: var(--bg); color: #fff; box-shadow: 0 4px 0 var(--bg-dark); }
+    .btn-green { background: var(--green); color: #fff; box-shadow: 0 4px 0 var(--green-dark); }
+    .btn-red { background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-dark); }
+    .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 4px 0 var(--blue-dark); }
+    .btn-yellow { background: var(--yellow); color: #fff; box-shadow: 0 4px 0 var(--yellow-dark); }
+    .btn-outline { background: transparent; border: 2px solid var(--bg); color: var(--bg); }
 
     .card-grid {
       display: grid;
@@ -161,8 +103,7 @@
       gap: 12px;
     }
 
-    input[type="text"],
-    input[type="password"] {
+    input[type="text"], input[type="password"] {
       width: 100%;
       padding: 13px 16px;
       border-radius: 10px;
@@ -172,17 +113,9 @@
       transition: border-color 0.2s;
     }
 
-    input[type="text"]:focus,
-    input[type="password"]:focus {
-      border-color: var(--bg);
-    }
+    input[type="text"]:focus, input[type="password"]:focus { border-color: var(--bg); }
 
-    .error-msg {
-      color: var(--red);
-      font-size: 0.9rem;
-      font-weight: 600;
-      min-height: 20px;
-    }
+    .error-msg { color: var(--red); font-size: 0.9rem; font-weight: 600; min-height: 20px; }
 
     .topbar {
       display: flex;
@@ -219,10 +152,7 @@
       flex-shrink: 0;
     }
 
-    .timer-circle.urgent {
-      background: var(--red);
-      animation: pulse 0.6s infinite alternate;
-    }
+    .timer-circle.urgent { background: var(--red); animation: pulse 0.6s infinite alternate; }
 
     @keyframes pulse {
       from { transform: scale(1); }
@@ -249,12 +179,8 @@
     }
 
     @media (max-width: 640px) {
-      .answers-grid {
-        grid-template-columns: 1fr;
-      }
-      .app {
-        padding: 18px;
-      }
+      .answers-grid { grid-template-columns: 1fr; }
+      .app { padding: 18px; }
     }
 
     .ans-btn {
@@ -278,19 +204,9 @@
     .ans-btn[data-idx="2"] { background: var(--yellow); box-shadow: 0 5px 0 var(--yellow-dark); }
     .ans-btn[data-idx="3"] { background: var(--green); box-shadow: 0 5px 0 var(--green-dark); }
 
-    .ans-btn.selected {
-      outline: 4px solid #111;
-      transform: scale(1.01);
-    }
-
-    .ans-btn.dimmed {
-      opacity: 0.35;
-    }
-
-    .ans-btn.correct {
-      opacity: 1 !important;
-      outline: 5px solid #00e676;
-    }
+    .ans-btn.selected { outline: 4px solid #111; transform: scale(1.01); }
+    .ans-btn.dimmed { opacity: 0.35; }
+    .ans-btn.correct { opacity: 1 !important; outline: 5px solid #00e676; }
 
     .shape {
       width: 28px;
@@ -314,29 +230,11 @@
       line-height: 1.45;
     }
 
-    .feedback-box.ok {
-      background: #eaf9ed;
-      border-left-color: var(--green);
-    }
+    .feedback-box.ok { background: #eaf9ed; border-left-color: var(--green); }
+    .feedback-box.bad { background: #ffecee; border-left-color: var(--red); }
 
-    .feedback-box.bad {
-      background: #ffecee;
-      border-left-color: var(--red);
-    }
-
-    .admin-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .players-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 12px 0;
-    }
+    .admin-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .players-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
 
     .player-chip {
       background: #ede7f6;
@@ -361,23 +259,9 @@
       line-height: 1;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      font-size: 0.95rem;
-    }
-
-    th, td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid #e6e0f2;
-    }
-
-    th {
-      background: #f3effa;
-      color: var(--bg-dark);
-    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.95rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e6e0f2; }
+    th { background: #f3effa; color: var(--bg-dark); }
 
     .dist-bars {
       display: grid;
@@ -437,12 +321,7 @@
     .podium-name { font-size: 1rem; font-weight: 700; word-break: break-word; margin-top: 6px; }
     .podium-score { font-size: 0.9rem; opacity: 0.95; margin-top: 4px; }
 
-    canvas#confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 999;
-    }
+    canvas#confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
   </style>
 
   <!-- FIREBASE SCRIPTS -->
@@ -455,8 +334,8 @@
   <div class="app">
     <!-- 1. ROLE / LOGIN VIEW -->
     <section id="viewRole">
-      <h1>🎯 Dinamik Qatorlar Quiz</h1>
-      <p class="subtitle">«Dinamik qatorlarni qayta ishlash va tahlil qilish uslubiy asoslari» — 20 ta savol</p>
+      <h1>🌍 Iqtisodiy Siyosat: Demografik Siyosat</h1>
+      <p class="subtitle">«Iqtisodiy siyosat — Demografik siyosat» mavzusi bo'yicha test — 20 ta savol</p>
 
       <div class="card-grid">
         <div class="role-card">
@@ -503,9 +382,7 @@
       </div>
 
       <div class="question-box" id="sQuestionText"></div>
-
       <div class="answers-grid" id="sAnswersGrid"></div>
-
       <div class="feedback-box hidden" id="sFeedback"></div>
     </section>
 
@@ -562,7 +439,7 @@
     <!-- 5. PODIUM / FINAL VIEW -->
     <section id="viewPodium" class="hidden">
       <h1>🏆 Yakuniy Natijalar</h1>
-      <p class="subtitle">«Dinamik qatorlarni qayta ishlash va tahlil qilish uslubiy asoslari»</p>
+      <p class="subtitle">«Iqtisodiy siyosat — Demografik siyosat» mavzusi bo'yicha yakuniy reyting</p>
 
       <div class="podium" id="podiumContainer"></div>
 
@@ -585,7 +462,6 @@
   </div>
 
   <script>
-    // ===================== FIREBASE SOZLAMALARI =====================
     const firebaseConfig = {
       apiKey: "AIzaSyAtK5L2RpJKgvqOn9VnobbPaRlZoBFfUN8",
       authDomain: "test-f5791.firebaseapp.com",
@@ -598,237 +474,230 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
-    // ===============================================================
 
-    // ===================== 20 TA SAVOL =====================
     const QUESTIONS = [
       {
-        q: "Dinamik qator (vaqt qatori) nima?",
+        q: "Demografik siyosat nima?",
         options: [
-          "Hodisa ko'rsatkichlarining vaqt bo'yicha ketma-ket joylashtirilgan qiymatlari",
-          "Bir vaqtda turli hududlardan olingan ma'lumotlar to'plami",
-          "Faqat foizlarda ifodalangan statistik jadval",
-          "Tasodifiy tartibda yig'ilgan so'rovnoma natijalari"
+          "Aholining soni, o'sish sur'ati, tarkibi va takror barpo bo'lishiga maqsadli ta'sir ko'rsatish chora-tadbirlari tizimi",
+          "Faqat tashqi savdo hajmini tartibga solish siyosati",
+          "Markaziy bankning foiz stavkasini belgilash siyosati",
+          "Faqat shahar transporti yo'nalishlarini rejalashtirish"
         ],
         correct: 0,
-        exp: "Dinamik qator hodisaning vaqt o'tishi bilan o'zgarishini xronologik ketma-ketlikda aks ettiradi."
+        exp: "Demografik siyosat davlat va jamiyatning aholi takror barpo bo'lishi, oila va migratsiya jarayonlariga qaratilgan maqsadli faoliyatidir."
       },
       {
-        q: "Ma'lum bir vaqt momentiga (sanasiga) oid qiymatlarni aks ettiruvchi qator nima deyiladi?",
+        q: "Demografik siyosatning asosiy yo'nalishlari qaysilar?",
         options: [
-          "Interval qator",
-          "Moment qator",
-          "Nisbiy qator",
-          "O'rtacha qator"
-        ],
-        correct: 1,
-        exp: "Moment qator aniq bir sanadagi (masalan, 1-yanvar holatiga) ko'rsatkichlarni beradi."
-      },
-      {
-        q: "Bir yil yoki bir oy davomidagi jami ko'rsatkichlarni aks ettiruvchi qator qaysi?",
-        options: [
-          "Moment qator",
-          "Diskret qator",
-          "Interval qator",
-          "Balans qator"
-        ],
-        correct: 2,
-        exp: "Interval qator ma'lum vaqt oralig'i (kun, oy, yil) davomida to'plangan qiymatlarni bildiradi."
-      },
-      {
-        q: "Dinamik qatorning klassik dekompozitsiyasidagi 4 ta asosiy komponent qaysilar?",
-        options: [
-          "Trend, mavsumiylik, sikliklik, tasodifiy tebranish",
-          "O'rtacha, mediana, moda, dispersiya",
-          "Korrelyatsiya, regressiya, elastiklik, indeks",
-          "Reja, fakt, farq, foiz"
+          "Tug'ilish, o'lim/salomatlik, oila instituti va migratsiya jarayonlariga ta'sir etish",
+          "Faqat soliq va bojxona imtiyozlarini bekor qilish",
+          "Faqat qishloq xo'jaligi hosildorligini oshirish",
+          "Faqat valyuta kursini barqarorlashtirish"
         ],
         correct: 0,
-        exp: "Vaqt qatori trend (T), mavsumiylik (S), sikliklik (C) va tasodifiy (I) komponentlardan tashkil topadi."
+        exp: "Asosiy yo'nalishlar tug'ilishni rag'batlantirish yoki cheklash, o'limni kamaytirish, oilani qo'llab-quvvatlash va migratsiyani boshqarishdan iborat."
       },
       {
-        q: "Mutlaq o'sish (Δy) qanday hisoblanadi?",
+        q: "Pro-natalist (tug'ilishni rag'batlantiruvchi) demografik siyosat qachon qo'llaniladi?",
         options: [
-          "y_i / y_0",
-          "y_i - y_bazis (yoki y_i - y_{i-1})",
-          "(y_i / y_0) * 100",
-          "y_i * y_{i-1}"
-        ],
-        correct: 1,
-        exp: "Mutlaq o'sish joriy darajadan bazis yoki oldingi darajani ayirish orqali topiladi."
-      },
-      {
-        q: "O'sish koeffitsiyenti (K_o) qanday aniqlanadi?",
-        options: [
-          "y_i - y_{i-1}",
-          "y_i / y_{i-1} (yoki y_i / y_0)",
-          "(y_i - y_{i-1}) / 100",
-          "y_i + y_{i-1}"
-        ],
-        correct: 1,
-        exp: "O'sish koeffitsiyenti joriy darajaning oldingi yoki bazis darajaga nisbatidir."
-      },
-      {
-        q: "O'sish sur'ati bilan qo'shimcha o'sish sur'ati o'rtasidagi bog'lanish qanday?",
-        options: [
-          "Qo'shimcha o'sish sur'ati = O'sish sur'ati + 100%",
-          "Qo'shimcha o'sish sur'ati = O'sish sur'ati - 100%",
-          "Qo'shimcha o'sish sur'ati = O'sish sur'ati * 2",
-          "Bog'lanish yo'q"
-        ],
-        correct: 1,
-        exp: "Qo'shimcha o'sish sur'ati (%) o'sish sur'atidan 100% ayirib topiladi."
-      },
-      {
-        q: "1% qo'shimcha o'sishning mutlaq qiymati (A) qanday topiladi?",
-        options: [
-          "y_{i-1} / 100",
-          "y_i / 100",
-          "Δy * 100",
-          "y_i - 100"
+          "Tug'ilish darajasi past bo'lganda va aholi qarishi yoki kamayishi kuzatilganda",
+          "Aholi soni haddan tashqari tez ko'payib, resurslar yetishmaganda",
+          "Faqat iqtisodiy inqiroz bo'lmagan davrda",
+          "Migratsiya umuman mavjud bo'lmaganda"
         ],
         correct: 0,
-        exp: "1% qo'shimcha o'sishning mutlaq qiymati oldingi darajaning 1 foiziga (y_{i-1} / 100) teng."
+        exp: "Pro-natalist siyosat tug'ilish koeffitsiyenti past bo'lgan mamlakatlarda oilalarni qo'llab-quvvatlash orqali tug'ilishni oshirishga qaratiladi."
       },
       {
-        q: "Additiv modelda vaqt qatori komponentlari qanday bog'lanadi?",
+        q: "Anti-natalist (tug'ilishni cheklash/tartibga solishga qaratilgan) siyosat qanday holatlarda yuritiladi?",
         options: [
-          "Y = T * S * C * I",
-          "Y = T + S + C + I",
-          "Y = T / S + I",
-          "Y = (T + S) * I"
-        ],
-        correct: 1,
-        exp: "Additiv modelda mavsumiy va boshqa tebranishlar trendga qo'shiladi: Y = T + S + C + I."
-      },
-      {
-        q: "Multiplikativ model qachon qo'llaniladi?",
-        options: [
-          "Mavsumiy tebranishlar amplitudasi o'zgarmas bo'lsa",
-          "Mavsumiy tebranishlar trend darajasiga proporsional o'zgarsa",
-          "Ma'lumotlarda faqat 2 ta nuqta bo'lsa",
-          "Trend umuman bo'lmasa"
-        ],
-        correct: 1,
-        exp: "Multiplikativ model (Y = T * S * C * I) tebranishlar ko'lami trend o'sishi bilan kattalashganda ishlatiladi."
-      },
-      {
-        q: "Sirpanuvchi o'rtacha usulining asosiy maqsadi nima?",
-        options: [
-          "Ma'lumotlar sonini ko'paytirish",
-          "Tasodifiy tebranishlarni tekislab, trendni ajratib ko'rsatish",
-          "Eng katta qiymatni topish",
-          "Dispersiyani nolga tenglashtirish"
-        ],
-        correct: 1,
-        exp: "Sirpanuvchi o'rtacha qisqa muddatli shovqinlarni tekislaydi va asosiy yo'nalishni ko'rsatadi."
-      },
-      {
-        q: "ENKUs (Eng Kichik Kvadratlar Usuli) qanday shartga asoslanadi?",
-        options: [
-          "Qoldiqlar yig'indisini maksimallashtirish",
-          "Qoldiqlar kvadratlari yig'indisini minimallashtirish",
-          "Eng katta xatolikni e'tibordan chetda qoldirish",
-          "Barcha qiymatlarni tenglashtirish"
-        ],
-        correct: 1,
-        exp: "ENKUs kuzatilgan va model qiymatlari orasidagi farqlar kvadratlari yig'indisini minimal qiladi."
-      },
-      {
-        q: "Statsionar vaqt qatorining asosiy belgisi nima?",
-        options: [
-          "O'rtacha qiymat va dispersiya vaqt bo'yicha o'zgarmas bo'ladi",
-          "Faqat o'sib boruvchi trendga ega bo'ladi",
-          "Faqat musbat qiymatlardan iborat bo'ladi",
-          "Har yili 10% ga oshib boradi"
+          "Aholining o'ta tez o'sishi iqtisodiy rivojlanish va bandlikka bosim yaratganda",
+          "Aholining tabiiy o'sishi manfiy bo'lganda",
+          "Mehnatga layoqatli aholi keskin kamayganda",
+          "Yoshlar ulushi 5 foizdan tushib ketganda"
         ],
         correct: 0,
-        exp: "Statsionar qatorda o'rtacha, dispersiya va avtokovariatsiya vaqt siljishiga bog'liq bo'lmaydi."
+        exp: "Anti-natalist siyosat yuqori demografik yuklama va tez o'sish sharoitida oilani rejalashtirish hamda ijtimoiy muvozanatni ta'minlashga yo'naltiriladi."
       },
       {
-        q: "Nostatsionar qatorni statsionar holatga keltirishda eng ko'p qaysi usul ishlatiladi?",
+        q: "Aholining oddiy takror barpo bo'lishi uchun zarur bo'lgan taxminiy yalpi tug'ilish koeffitsiyenti (TFR) qancha?",
+        options: ["Taxminan 2,1 bola (bitta ayol hisobiga)", "Taxminan 0,5 bola", "Taxminan 6,0 bola", "Taxminan 1,0 bola"],
+        correct: 0,
+        exp: "O'lim va jinsiy nisbatni hisobga olganda, avlodlarning oddiy almashinishi uchun TFR taxminan 2,1 atrofida bo'lishi kerak."
+      },
+      {
+        q: "Demografik siyosat chora-tadbirlarining qaysi turi iqtisodiy choralarga kiradi?",
         options: [
-          "Differentsiallash (birinchi yoki ikkinchi ayirmalarni olish)",
-          "Ma'lumotlarni tartibsiz aralashtirish",
-          "Faqat oxirgi qiymatni qoldirish",
-          "Barcha sonlarni 10 ga ko'paytirish"
+          "Bola parvarishi nafaqalari, soliq imtiyozlari va uy-joy subsidiyalari",
+          "Faqat qonunchilikdagi nikoh yoshini belgilash",
+          "Faqat ommaviy axborot vositalaridagi reklama roliklari",
+          "Faqat statistika hisobotlarini yig'ish"
         ],
         correct: 0,
-        exp: "Ketma-ket ayirmalar (Δy_t = y_t - y_{t-1}) olish trendni yo'qotib, qatorni statsionar qiladi."
+        exp: "Iqtisodiy choralar oilalarning moddiy xarajatlarini kamaytirishga qaratilgan nafaqa, kredit, soliq va uy-joy yordamlarini o'z ichiga oladi."
       },
       {
-        q: "Avtokorrelyatsiya nimani o'lchaydi?",
+        q: "Ma'muriy-huquqiy demografik choralarga qaysi misol mos keladi?",
         options: [
-          "Ikki xil ko'rsatkich orasidagi bog'lanishni",
-          "Vaqt qatorining o'zining o'tgan qiymatlari (laglari) bilan bog'lanishini",
-          "O'rtacha kvadratik chetlanishni",
-          "Mavsumiy indeks yig'indisini"
-        ],
-        correct: 1,
-        exp: "Avtokorrelyatsiya y_t va y_{t-k} qiymatlari orasidagi chiziqli bog'lanish darajasini ko'rsatadi."
-      },
-      {
-        q: "Qatorning statsionarligini tekshirishda qaysi statistik test mashhur?",
-        options: [
-          "Kengaytirilgan Dikki-Fuller (ADF) testi",
-          "Pifagor teoremasi",
-          "Gaus-Jordan usuli",
-          "Simpson formulasi"
+          "Nikoh yoshi, mehnat qonunchiligidagi homiladorlik va tug'ruq ta'tillari tartibi",
+          "Ipoteka foiz stavkasini pasaytirish",
+          "Bepul dori-darmon tarqatish",
+          "Bolalar bog'chalari qurish"
         ],
         correct: 0,
-        exp: "ADF (Augmented Dickey-Fuller) testi birlik ildiz (unit root) mavjudligini va statsionarlikni tekshiradi."
+        exp: "Ma'muriy-huquqiy choralar qonunlar va normativ hujjatlar orqali oila, nikoh, mehnat va migratsiya qoidalarini belgilaydi."
       },
       {
-        q: "Dinamik qatorlarni taqqoslama holatga keltirish nimani anglatadi?",
+        q: "Ma'naviy-ma'rifiy va targ'ibot choralarining vazifasi nimadan iborat?",
         options: [
-          "Turli o'lchov birliklari, narxlar yoki hudud chegaralarini bir xil bazaga keltirish",
-          "Qatorni grafikda chizmaslik",
-          "Faqat o'tgan yilgi ma'lumotlarni o'chirish",
-          "Barcha qiymatlarni nolga tenglashtirish"
+          "Sog'lom turmush tarzi, mas'uliyatli ota-onalik va oila qadriyatlarini mustahkamlash",
+          "Aholini majburiy ko'chirish",
+          "Pensiya yoshini ko'tarish",
+          "Soliqlarni yig'ish"
         ],
         correct: 0,
-        exp: "Taqqoslama holat (masalan, doimiy narxlarga o'tish) noto'g'ri xulosalarning oldini oladi."
+        exp: "Ijtimoiy-psixologik va ma'rifiy choralar jamiyatdagi demografik me'yorlar va qadriyatlarga ijobiy ta'sir ko'rsatadi."
       },
       {
-        q: "Interval qator uchun o'rtacha daraja qanday hisoblanadi?",
+        q: "«Demografik dividend» deganda nima tushuniladi?",
         options: [
-          "Oddiy arifmetik o'rtacha formula bilan",
-          "Xronologik o'rtacha formula bilan",
-          "Geometrik ko'paytma bilan",
-          "Faqat eng katta va eng kichik qiymat farqi bilan"
+          "Mehnatga layoqatli yoshdagi aholi ulushining oshishi hisobiga iqtisodiy o'sish imkoniyati",
+          "Aholi sonining to'liq to'xtashi",
+          "Nafaqaxo'rlar ulushining 50 foizdan oshishi",
+          "Tashqi migratsiyaning taqiqlanishi"
         ],
         correct: 0,
-        exp: "Teng intervalli interval qatorlarda o'rtacha daraja oddiy arifmetik o'rtacha (Σy / n) orqali topiladi."
+        exp: "Demografik dividend — qaramlik koeffitsiyenti pasayib, ishchi kuchi ulushi ko'paygan davrda ta'lim va bandlikka investitsiya orqali yuzaga keladigan iqtisodiy foyda."
       },
       {
-        q: "Teng vaqt oraliqli moment qator uchun o'rtacha daraja qanday topiladi?",
+        q: "Aholining demografik qarishi qanday jarayon?",
         options: [
-          "Xronologik o'rtacha formula bilan",
-          "Oddiy arifmetik o'rtacha bilan",
-          "Harmonik o'rtacha bilan",
-          "Mediana yordamida"
+          "Aholi umumiy tarkibida katta yoshdagi (masalan, 60 yoki 65 yoshdan oshgan) kishilar ulushining ortishi",
+          "Faqat bolalar tug'ilishining ko'payishi",
+          "O'rtacha umr ko'rish davomiyligining 20 yilga qisqarishi",
+          "Shahar aholisining qishloqqa ko'chishi"
         ],
         correct: 0,
-        exp: "Moment qatorda birinchi va oxirgi qiymatlar yarmi olinib, qolganlari bilan qo'shilib (n-1) ga bo'linadi."
+        exp: "Demografik qarish tug'ilishning pasayishi va umr ko'rish davomiyligining oshishi natijasida keksa avlod ulushining ko'payishidir."
       },
       {
-        q: "Ekstrapolyatsiya deganda nima tushuniladi?",
+        q: "Migratsiya siyosatining asosiy vazifalaridan biri qaysi?",
         options: [
-          "Aniqlangan qonuniyat asosida qatorning kelajakdagi qiymatlarini prognoz qilish",
-          "Qator ichidagi tushib qolgan nuqtani to'ldirish",
-          "Ma'lumotlarni guruhlarga ajratish",
-          "Xatoliklarni ataylab qo'shish"
+          "Mehnat bozori ehtiyojlarini hisobga olish, migrantlar huquqlarini himoya qilish va integratsiyani qo'llab-quvvatlash",
+          "Barcha ichki safarlarni taqiqlash",
+          "Faqat tug'ilish koeffitsiyentini o'lchash",
+          "Aholini ro'yxatga olishni bekor qilish"
         ],
         correct: 0,
-        exp: "Ekstrapolyatsiya — mavjud trend va model asosida kuzatilgan davrdan tashqariga (kelajakka) prognoz berish."
+        exp: "Migratsiya siyosati ichki va tashqi migratsiya oqimlarini tartibga solish, xavfsizlik hamda mehnat resurslaridan unumli foydalanishga xizmat qiladi."
+      },
+      {
+        q: "O'lim darajasini pasaytirishga qaratilgan demografik siyosat qaysi sohalar bilan chambarchas bog'liq?",
+        options: [
+          "Sog'liqni saqlash, ona va bola muhofazasi, ekologiya va mehnat xavfsizligi",
+          "Faqat bank va sug'urta ishi",
+          "Faqat kosmik tadqiqotlar",
+          "Faqat avtomobil ishlab chiqarish"
+        ],
+        correct: 0,
+        exp: "O'limni kamaytirish va o'rtacha umrni uzaytirish sifatli tibbiyot, profilaktika, sog'lom muhit va ijtimoiy himoyaga tayanadi."
+      },
+      {
+        q: "Aholining tabiiy o'sishi qanday aniqlanadi?",
+        options: [
+          "Tug'ilganlar sonidan o'lganlar sonini ayirish orqali",
+          "Kelganlar sonidan ketganlar sonini ayirish orqali",
+          "Aholi sonini 2 ga ko'paytirish orqali",
+          "Faqat nikohlar sonini qo'shish orqali"
+        ],
+        correct: 0,
+        exp: "Tabiiy o'sish = Tug'ilishlar soni − O'limlar soni; u musbat, nol yoki manfiy bo'lishi mumkin."
+      },
+      {
+        q: "Aholining umumiy o'sishiga qaysi ikki omil bevosita ta'sir qiladi?",
+        options: [
+          "Tabiiy harakat (tug'ilish va o'lim) hamda migratsiya balansi",
+          "Faqat inflyatsiya va eksport",
+          "Faqat yalpi ichki mahsulot va soliq stavkasi",
+          "Faqat maktablar va shifoxonalar soni"
+        ],
+        correct: 0,
+        exp: "Aholi sonining umumiy o'zgarishi tabiiy o'sish va sof migratsiya (kelganlar minus ketganlar) yig'indisidan shakllanadi."
+      },
+      {
+        q: "Demografik o'tish nazariyasi nimani tushuntiradi?",
+        options: [
+          "Jamiyat rivojlanishi bilan yuqori tug'ilish va yuqori o'limdan past tug'ilish va past o'limga o'tish jarayonini",
+          "Yer qobig'ining tektonik harakatini",
+          "Valyutalarning erkin konvertatsiyasini",
+          "Sanoat korxonalarining xususiylashtirilishini"
+        ],
+        correct: 0,
+        exp: "Demografik o'tish an'anaviy yuqori tug'ilish/o'lim rejimidan zamonaviy past tug'ilish/o'lim rejimiga bosqichma-bosqich o'tishni tavsiflaydi."
+      },
+      {
+        q: "Oilani qo'llab-quvvatlashga qaratilgan ijtimoiy infratuzilma elementiga qaysi kiradi?",
+        options: [
+          "Maktabgacha ta'lim muassasalari, poliklinikalar va oilaviy dam olish markazlari",
+          "Faqat og'ir metallurgiya zavodlari",
+          "Faqat birja savdo maydonchalari",
+          "Faqat harbiy poligonlar"
+        ],
+        correct: 0,
+        exp: "Bolalar bog'chalari, tibbiy xizmatlar va ijtimoiy markazlar ota-onalarga ish va oilaviy majburiyatlarni uyg'unlashtirishga yordam beradi."
+      },
+      {
+        q: "Gender tengligi va ayollarning iqtisodiy faolligi demografik siyosatda qanday ahamiyatga ega?",
+        options: [
+          "Ayollarning ta'lim, mehnat va sog'liq imkoniyatlari oila farovonligi hamda bolalar salomatligiga bevosita ta'sir qiladi",
+          "Hech qanday ta'sir ko'rsatmaydi",
+          "Faqat sport natijalarini belgilaydi",
+          "Faqat qishloq aholisini kamaytiradi"
+        ],
+        correct: 0,
+        exp: "Ayollarning salomatligi, ta'limi va ish bilan ta'minlanishi oila barqarorligi va kelajak avlod rivojining muhim omilidir."
+      },
+      {
+        q: "Demografik siyosat samaradorligini baholashda qaysi ko'rsatkichlardan foydalaniladi?",
+        options: [
+          "Tug'ilish va o'lim koeffitsiyentlari, o'rtacha umr ko'rish davomiyligi, migratsiya saldosining dinamikasi",
+          "Faqat kundalik ob-havo harorati",
+          "Faqat internet tezligi",
+          "Faqat kitob nashrlari soni"
+        ],
+        correct: 0,
+        exp: "Samaradorlik demografik jarayonlarning maqsadli yo'nalishdagi o'zgarishlari va ijtimoiy-iqtisodiy ko'rsatkichlar orqali baholanadi."
+      },
+      {
+        q: "Yoshlar demografik siyosatining asosiy vazifalaridan biri nima?",
+        options: [
+          "Yosh oilalarni qo'llab-quvvatlash, sifatli ta'lim, kasb-hunar va munosib ish o'rinlari bilan ta'minlash",
+          "Yoshlarni mehnat bozoridan to'liq chetlatish",
+          "Faqat pensiya jamg'armasini kamaytirish",
+          "Aholini ro'yxatga olishni kechiktirish"
+        ],
+        correct: 0,
+        exp: "Yoshlar uchun ta'lim, bandlik va uy-joy sharoitlarini yaratish nikoh, oila qurish va barqaror demografik rivojlanishga zamin yaratadi."
+      },
+      {
+        q: "Nima uchun demografik siyosat uzoq muddatli istiqbolga mo'ljallangan bo'lishi kerak?",
+        options: [
+          "Demografik jarayonlar sekin va inersiyali kechadi, ularning natijalari ko'p yillar davomida namoyon bo'ladi",
+          "Chunki aholi soni bir kunda ikki baravar ko'payadi",
+          "Chunki qonunlar faqat bir hafta amal qiladi",
+          "Chunki statistika faqat bir marta yuritiladi"
+        ],
+        correct: 0,
+        exp: "Aholi tarkibi va takror barpo bo'lishidagi o'zgarishlar uzoq muddatda shakllanadi, shuning uchun siyosat izchil va uzoq muddatli bo'lishi zarur."
       }
     ];
 
     const SHAPES = ["▲", "◆", "●", "■"];
     const COLORS = ["#e21b3c", "#1368ce", "#d89e00", "#26890c"];
     const QUESTION_TIME = 20;
+    const DB_PREFIX = "siyosat_room_";
 
-    // ===================== WEB AUDIO API =====================
     let audioCtx = null;
     function playTone(freq, dur = 0.12, type = "sine", vol = 0.08) {
       try {
@@ -849,23 +718,15 @@
     const sfxWrong = () => { playTone(240, 0.18, "sawtooth", 0.06); };
     const sfxTick = () => playTone(900, 0.04, "square", 0.03);
 
-    // ===================== REAL-TIME SYNC (Firebase Realtime Database) =====================
     let currentPin = "777888";
-    let stateRef = db.ref(`room_${currentPin}`);
+    let stateRef = db.ref(`${DB_PREFIX}${currentPin}`);
 
     function defaultState(pin = currentPin) {
-      return {
-        pin: pin || "777888",
-        phase: "lobby", // lobby | question | reveal | podium
-        qIndex: 0,
-        questionStartedAt: 0,
-        players: {},
-        updatedAt: Date.now()
-      };
+      return { pin: pin || "777888", phase: "lobby", qIndex: 0, questionStartedAt: 0, players: {}, updatedAt: Date.now() };
     }
 
     let state = defaultState(currentPin);
-    let role = null; // "admin" | "student"
+    let role = null;
     let myId = null;
     let timerInterval = null;
     let lastRenderedKey = "";
@@ -874,7 +735,7 @@
       const cleanPin = (pin || "777888").trim() || "777888";
       stateRef.off();
       currentPin = cleanPin;
-      stateRef = db.ref(`room_${currentPin}`);
+      stateRef = db.ref(`${DB_PREFIX}${currentPin}`);
       stateRef.on("value", (snapshot) => {
         const val = snapshot.val();
         if (val) {
@@ -894,7 +755,6 @@
       stateRef.set(state);
     }
 
-    // ===================== AUTH & NAVIGATION =====================
     function showView(id) {
       ["viewRole", "viewStudentLobby", "viewStudentQuiz", "viewAdmin", "viewPodium"].forEach(v => {
         document.getElementById(v).classList.toggle("hidden", v !== id);
@@ -907,26 +767,13 @@
       const err = document.getElementById("joinError");
       err.textContent = "";
 
-      if (!name) {
-        err.textContent = "Iltimos, ismingizni kiriting!";
-        return;
-      }
-
-      if (pin !== currentPin) {
-        bindRoom(pin);
-      }
+      if (!name) { err.textContent = "Iltimos, ismingizni kiriting!"; return; }
+      if (pin !== currentPin) bindRoom(pin);
 
       role = "student";
       myId = "p_" + Math.random().toString(36).slice(2, 9);
       if (!state.players) state.players = {};
-      state.players[myId] = {
-        id: myId,
-        name,
-        score: 0,
-        correctCount: 0,
-        streak: 0,
-        answers: {}
-      };
+      state.players[myId] = { id: myId, name, score: 0, correctCount: 0, streak: 0, answers: {} };
       sfxClick();
       saveToFirebase();
     }
@@ -949,7 +796,7 @@
 
     function leaveGame() {
       if (role === "student" && myId && state.players && state.players[myId]) {
-        db.ref(`room_${currentPin}/players/${myId}`).remove();
+        db.ref(`${DB_PREFIX}${currentPin}/players/${myId}`).remove();
       }
       role = null;
       myId = null;
@@ -958,52 +805,16 @@
       showView("viewRole");
     }
 
-    // ===================== ADMIN ACTIONS =====================
-    function adminStart() {
-      state.phase = "question";
-      state.qIndex = 0;
-      state.questionStartedAt = Date.now();
-      sfxClick();
-      saveToFirebase();
-    }
-
-    function adminReveal() {
-      if (state.phase !== "question") return;
-      state.phase = "reveal";
-      sfxClick();
-      saveToFirebase();
-    }
-
+    function adminStart() { state.phase = "question"; state.qIndex = 0; state.questionStartedAt = Date.now(); sfxClick(); saveToFirebase(); }
+    function adminReveal() { if (state.phase !== "question") return; state.phase = "reveal"; sfxClick(); saveToFirebase(); }
     function adminNext() {
-      if (state.qIndex + 1 >= QUESTIONS.length) {
-        adminEnd();
-        return;
-      }
-      state.qIndex += 1;
-      state.phase = "question";
-      state.questionStartedAt = Date.now();
-      sfxClick();
-      saveToFirebase();
+      if (state.qIndex + 1 >= QUESTIONS.length) { adminEnd(); return; }
+      state.qIndex += 1; state.phase = "question"; state.questionStartedAt = Date.now(); sfxClick(); saveToFirebase();
     }
+    function adminEnd() { state.phase = "podium"; sfxCorrect(); saveToFirebase(); }
+    function adminReset() { state = defaultState(currentPin); sfxClick(); saveToFirebase(); }
+    function kickPlayer(pid) { db.ref(`${DB_PREFIX}${currentPin}/players/${pid}`).remove(); sfxClick(); }
 
-    function adminEnd() {
-      state.phase = "podium";
-      sfxCorrect();
-      saveToFirebase();
-    }
-
-    function adminReset() {
-      state = defaultState(currentPin);
-      sfxClick();
-      saveToFirebase();
-    }
-
-    function kickPlayer(pid) {
-      db.ref(`room_${currentPin}/players/${pid}`).remove();
-      sfxClick();
-    }
-
-    // ===================== STUDENT ANSWER =====================
     function submitAnswer(idx) {
       if (role !== "student" || state.phase !== "question") return;
       const p = state.players && state.players[myId];
@@ -1033,7 +844,6 @@
       saveToFirebase();
     }
 
-    // ===================== TIMER LOOP =====================
     function startTimerLoop() {
       if (timerInterval) return;
       timerInterval = setInterval(() => {
@@ -1043,73 +853,36 @@
 
         const sTimer = document.getElementById("sTimer");
         const aTimer = document.getElementById("aTimer");
-        if (sTimer) {
-          sTimer.textContent = left;
-          sTimer.classList.toggle("urgent", left <= 5);
-        }
-        if (aTimer) {
-          aTimer.textContent = left;
-          aTimer.classList.toggle("urgent", left <= 5);
-        }
-        if (left <= 5 && left > 0 && role === "student") {
-          sfxTick();
-        }
-        if (left === 0 && role === "admin") {
-          adminReveal();
-        }
+        if (sTimer) { sTimer.textContent = left; sTimer.classList.toggle("urgent", left <= 5); }
+        if (aTimer) { aTimer.textContent = left; aTimer.classList.toggle("urgent", left <= 5); }
+        if (left <= 5 && left > 0 && role === "student") sfxTick();
+        if (left === 0 && role === "admin") adminReveal();
       }, 250);
     }
 
     function stopTimerLoop() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
     }
 
-    // ===================== RENDER =====================
     function getSortedPlayers() {
       if (!state.players) return [];
       return Object.values(state.players).sort((a, b) => (b.score || 0) - (a.score || 0) || (b.correctCount || 0) - (a.correctCount || 0));
     }
 
     function render() {
-      if (!role) {
-        showView("viewRole");
-        stopTimerLoop();
-        return;
-      }
-
+      if (!role) { showView("viewRole"); stopTimerLoop(); return; }
       if (role === "student" && myId && state.players && !state.players[myId]) {
-        role = null;
-        myId = null;
-        showView("viewRole");
+        role = null; myId = null; showView("viewRole");
         document.getElementById("joinError").textContent = "Siz o'yindan chiqarildingiz.";
         return;
       }
-
-      if (state.phase === "podium") {
-        stopTimerLoop();
-        renderPodium();
-        showView("viewPodium");
-        return;
+      if (state.phase === "podium") { stopTimerLoop(); renderPodium(); showView("viewPodium"); return; }
+      if (role === "admin") { renderAdmin(); showView("viewAdmin"); }
+      else {
+        if (state.phase === "lobby") { renderStudentLobby(); showView("viewStudentLobby"); }
+        else { renderStudentQuiz(); showView("viewStudentQuiz"); }
       }
-
-      if (role === "admin") {
-        renderAdmin();
-        showView("viewAdmin");
-      } else {
-        if (state.phase === "lobby") {
-          renderStudentLobby();
-          showView("viewStudentLobby");
-        } else {
-          renderStudentQuiz();
-          showView("viewStudentQuiz");
-        }
-      }
-
-      if (state.phase === "question") startTimerLoop();
-      else stopTimerLoop();
+      if (state.phase === "question") startTimerLoop(); else stopTimerLoop();
     }
 
     function renderStudentLobby() {
@@ -1117,13 +890,9 @@
       document.getElementById("studentRoomBadge").textContent = "Xona: " + (state.pin || currentPin);
       document.getElementById("studentNameBadge").textContent = p ? p.name : "";
       const list = document.getElementById("studentLobbyPlayers");
-      if (state.players) {
-        list.innerHTML = Object.values(state.players)
-          .map(pl => `<span class="player-chip">👤 ${escapeHtml(pl.name)}</span>`)
-          .join("");
-      } else {
-        list.innerHTML = "";
-      }
+      list.innerHTML = state.players
+        ? Object.values(state.players).map(pl => `<span class="player-chip">👤 ${escapeHtml(pl.name)}</span>`).join("")
+        : "";
     }
 
     function renderStudentQuiz() {
