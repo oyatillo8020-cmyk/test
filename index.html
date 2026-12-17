@@ -444,6 +444,10 @@
       z-index: 999;
     }
   </style>
+
+  <!-- FIREBASE SCRIPTS -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 </head>
 <body>
   <canvas id="confettiCanvas"></canvas>
@@ -581,6 +585,21 @@
   </div>
 
   <script>
+    // ===================== FIREBASE SOZLAMALARI =====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyAtK5L2RpJKgvqOn9VnobbPaRlZoBFfUN8",
+      authDomain: "test-f5791.firebaseapp.com",
+      databaseURL: "https://test-f5791-default-rtdb.firebaseio.com",
+      projectId: "test-f5791",
+      storageBucket: "test-f5791.firebasestorage.app",
+      messagingSenderId: "1025040732566",
+      appId: "1:1025040732566:web:7b755b3ee4862edcdccdb7"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    // ===============================================================
+
     // ===================== 20 TA SAVOL =====================
     const QUESTIONS = [
       {
@@ -830,61 +849,50 @@
     const sfxWrong = () => { playTone(240, 0.18, "sawtooth", 0.06); };
     const sfxTick = () => playTone(900, 0.04, "square", 0.03);
 
-    // ===================== REAL-TIME SYNC (BroadcastChannel + localStorage) =====================
-    const ROOM_KEY = "kahoot_dq_room_777888";
-    const bc = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(ROOM_KEY) : null;
+    // ===================== REAL-TIME SYNC (Firebase Realtime Database) =====================
+    let currentPin = "777888";
+    let stateRef = db.ref(`room_${currentPin}`);
 
-    function defaultState() {
+    function defaultState(pin = currentPin) {
       return {
-        pin: "777888",
+        pin: pin || "777888",
         phase: "lobby", // lobby | question | reveal | podium
         qIndex: 0,
         questionStartedAt: 0,
-        players: {}, // id: { id, name, score, correctCount, streak, answers: { [qIdx]: { idx, isCorrect, pts } } }
+        players: {},
         updatedAt: Date.now()
       };
     }
 
-    let state = loadState();
+    let state = defaultState(currentPin);
     let role = null; // "admin" | "student"
     let myId = null;
     let timerInterval = null;
     let lastRenderedKey = "";
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(ROOM_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return defaultState();
-    }
-
-    function saveAndBroadcast() {
-      state.updatedAt = Date.now();
-      try {
-        localStorage.setItem(ROOM_KEY, JSON.stringify(state));
-      } catch (e) {}
-      if (bc) bc.postMessage({ type: "STATE_UPDATE", state });
-      render();
-    }
-
-    if (bc) {
-      bc.onmessage = (ev) => {
-        if (ev.data && ev.data.type === "STATE_UPDATE") {
-          state = ev.data.state;
-          render();
+    function bindRoom(pin) {
+      const cleanPin = (pin || "777888").trim() || "777888";
+      stateRef.off();
+      currentPin = cleanPin;
+      stateRef = db.ref(`room_${currentPin}`);
+      stateRef.on("value", (snapshot) => {
+        const val = snapshot.val();
+        if (val) {
+          state = val;
+        } else {
+          state = defaultState(currentPin);
+          stateRef.set(state);
         }
-      };
+        render();
+      });
     }
 
-    window.addEventListener("storage", (ev) => {
-      if (ev.key === ROOM_KEY && ev.newValue) {
-        try {
-          state = JSON.parse(ev.newValue);
-          render();
-        } catch (e) {}
-      }
-    });
+    bindRoom(currentPin);
+
+    function saveToFirebase() {
+      state.updatedAt = Date.now();
+      stateRef.set(state);
+    }
 
     // ===================== AUTH & NAVIGATION =====================
     function showView(id) {
@@ -894,22 +902,23 @@
     }
 
     function joinAsStudent() {
-      const pin = document.getElementById("joinPin").value.trim();
+      const pin = document.getElementById("joinPin").value.trim() || "777888";
       const name = document.getElementById("joinName").value.trim();
       const err = document.getElementById("joinError");
       err.textContent = "";
 
-      if (pin !== state.pin) {
-        err.textContent = "Noto'g'ri xona PIN kodi!";
-        return;
-      }
       if (!name) {
         err.textContent = "Iltimos, ismingizni kiriting!";
         return;
       }
 
+      if (pin !== currentPin) {
+        bindRoom(pin);
+      }
+
       role = "student";
       myId = "p_" + Math.random().toString(36).slice(2, 9);
+      if (!state.players) state.players = {};
       state.players[myId] = {
         id: myId,
         name,
@@ -919,7 +928,7 @@
         answers: {}
       };
       sfxClick();
-      saveAndBroadcast();
+      saveToFirebase();
     }
 
     function loginAsAdmin() {
@@ -939,9 +948,8 @@
     }
 
     function leaveGame() {
-      if (role === "student" && myId && state.players[myId] && state.phase === "lobby") {
-        delete state.players[myId];
-        saveAndBroadcast();
+      if (role === "student" && myId && state.players && state.players[myId]) {
+        db.ref(`room_${currentPin}/players/${myId}`).remove();
       }
       role = null;
       myId = null;
@@ -956,14 +964,14 @@
       state.qIndex = 0;
       state.questionStartedAt = Date.now();
       sfxClick();
-      saveAndBroadcast();
+      saveToFirebase();
     }
 
     function adminReveal() {
       if (state.phase !== "question") return;
       state.phase = "reveal";
       sfxClick();
-      saveAndBroadcast();
+      saveToFirebase();
     }
 
     function adminNext() {
@@ -975,32 +983,31 @@
       state.phase = "question";
       state.questionStartedAt = Date.now();
       sfxClick();
-      saveAndBroadcast();
+      saveToFirebase();
     }
 
     function adminEnd() {
       state.phase = "podium";
       sfxCorrect();
-      saveAndBroadcast();
+      saveToFirebase();
     }
 
     function adminReset() {
-      state = defaultState();
+      state = defaultState(currentPin);
       sfxClick();
-      saveAndBroadcast();
+      saveToFirebase();
     }
 
     function kickPlayer(pid) {
-      delete state.players[pid];
+      db.ref(`room_${currentPin}/players/${pid}`).remove();
       sfxClick();
-      saveAndBroadcast();
     }
 
     // ===================== STUDENT ANSWER =====================
     function submitAnswer(idx) {
       if (role !== "student" || state.phase !== "question") return;
-      const p = state.players[myId];
-      if (!p || p.answers[state.qIndex]) return;
+      const p = state.players && state.players[myId];
+      if (!p || (p.answers && p.answers[state.qIndex])) return;
 
       const q = QUESTIONS[state.qIndex];
       const elapsed = Math.min(QUESTION_TIME, (Date.now() - state.questionStartedAt) / 1000);
@@ -1010,19 +1017,20 @@
       let pts = 0;
       if (isCorrect) {
         const speedBonus = Math.round((timeLeft / QUESTION_TIME) * 500);
-        const streakBonus = p.streak * 100;
+        const streakBonus = (p.streak || 0) * 100;
         pts = 500 + speedBonus + streakBonus;
-        p.score += pts;
-        p.correctCount += 1;
-        p.streak += 1;
+        p.score = (p.score || 0) + pts;
+        p.correctCount = (p.correctCount || 0) + 1;
+        p.streak = (p.streak || 0) + 1;
         sfxCorrect();
       } else {
         p.streak = 0;
         sfxWrong();
       }
 
+      if (!p.answers) p.answers = {};
       p.answers[state.qIndex] = { idx, isCorrect, pts };
-      saveAndBroadcast();
+      saveToFirebase();
     }
 
     // ===================== TIMER LOOP =====================
@@ -1061,7 +1069,8 @@
 
     // ===================== RENDER =====================
     function getSortedPlayers() {
-      return Object.values(state.players).sort((a, b) => b.score - a.score || b.correctCount - a.correctCount);
+      if (!state.players) return [];
+      return Object.values(state.players).sort((a, b) => (b.score || 0) - (a.score || 0) || (b.correctCount || 0) - (a.correctCount || 0));
     }
 
     function render() {
@@ -1071,7 +1080,7 @@
         return;
       }
 
-      if (role === "student" && !state.players[myId]) {
+      if (role === "student" && myId && state.players && !state.players[myId]) {
         role = null;
         myId = null;
         showView("viewRole");
@@ -1104,23 +1113,28 @@
     }
 
     function renderStudentLobby() {
-      const p = state.players[myId];
-      document.getElementById("studentRoomBadge").textContent = "Xona: " + state.pin;
+      const p = state.players ? state.players[myId] : null;
+      document.getElementById("studentRoomBadge").textContent = "Xona: " + (state.pin || currentPin);
       document.getElementById("studentNameBadge").textContent = p ? p.name : "";
       const list = document.getElementById("studentLobbyPlayers");
-      list.innerHTML = Object.values(state.players)
-        .map(pl => `<span class="player-chip">👤 ${escapeHtml(pl.name)}</span>`)
-        .join("");
+      if (state.players) {
+        list.innerHTML = Object.values(state.players)
+          .map(pl => `<span class="player-chip">👤 ${escapeHtml(pl.name)}</span>`)
+          .join("");
+      } else {
+        list.innerHTML = "";
+      }
     }
 
     function renderStudentQuiz() {
-      const p = state.players[myId];
+      const p = state.players ? state.players[myId] : null;
+      if (!p) return;
       const q = QUESTIONS[state.qIndex];
-      const myAns = p.answers[state.qIndex];
+      const myAns = p.answers ? p.answers[state.qIndex] : null;
 
       document.getElementById("sQProgress").textContent = `Savol ${state.qIndex + 1} / ${QUESTIONS.length}`;
-      document.getElementById("sScoreBadge").textContent = `${p.score} ball`;
-      document.getElementById("sStreakBadge").textContent = `🔥 ${p.streak}`;
+      document.getElementById("sScoreBadge").textContent = `${p.score || 0} ball`;
+      document.getElementById("sStreakBadge").textContent = `🔥 ${p.streak || 0}`;
       document.getElementById("sQuestionText").textContent = q.q;
 
       const grid = document.getElementById("sAnswersGrid");
@@ -1164,7 +1178,7 @@
 
     function renderAdmin() {
       const players = getSortedPlayers();
-      document.getElementById("aRoomBadge").textContent = "Xona: " + state.pin;
+      document.getElementById("aRoomBadge").textContent = "Xona: " + (state.pin || currentPin);
       const stateLabels = { lobby: "Kutilmoqda", question: "Savol ketmoqda", reveal: "Javob ko'rsatildi", podium: "Yakunlandi" };
       document.getElementById("aStateBadge").textContent = "Holat: " + stateLabels[state.phase];
       document.getElementById("aPlayerCount").textContent = players.length;
@@ -1189,9 +1203,9 @@
         const counts = [0, 0, 0, 0];
         let answered = 0;
         players.forEach(pl => {
-          const a = pl.answers[state.qIndex];
-          if (a) {
-            counts[a.idx] += 1;
+          if (pl.answers && pl.answers[state.qIndex]) {
+            const a = pl.answers[state.qIndex];
+            counts[a.idx] = (counts[a.idx] || 0) + 1;
             answered += 1;
           }
         });
@@ -1221,9 +1235,9 @@
         ? players.map((pl, idx) => `<tr>
             <td><b>${idx + 1}</b></td>
             <td>${escapeHtml(pl.name)}</td>
-            <td>${pl.correctCount} / ${QUESTIONS.length}</td>
-            <td>🔥 ${pl.streak}</td>
-            <td><b>${pl.score}</b></td>
+            <td>${pl.correctCount || 0} / ${QUESTIONS.length}</td>
+            <td>🔥 ${pl.streak || 0}</td>
+            <td><b>${pl.score || 0}</b></td>
           </tr>`).join("")
         : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">O'quvchilar ro'yxati bo'sh</td></tr>`;
     }
@@ -1237,15 +1251,15 @@
         return `<div class="podium-step ${classes[i]}">
           <div class="podium-rank">${i + 1}</div>
           <div class="podium-name">${escapeHtml(pl.name)}</div>
-          <div class="podium-score">${pl.score} ball</div>
+          <div class="podium-score">${pl.score || 0} ball</div>
         </div>`;
       }).join("");
 
       document.getElementById("finalLeaderboardBody").innerHTML = players.map((pl, i) => `<tr>
         <td><b>${i + 1}</b></td>
         <td>${escapeHtml(pl.name)}</td>
-        <td>${pl.correctCount} / ${QUESTIONS.length}</td>
-        <td><b>${pl.score}</b></td>
+        <td>${pl.correctCount || 0} / ${QUESTIONS.length}</td>
+        <td><b>${pl.score || 0}</b></td>
       </tr>`).join("");
 
       launchConfetti();
@@ -1280,14 +1294,13 @@
     }
 
     function escapeHtml(str) {
+      if (!str) return "";
       return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
-    render();
   </script>
 </body>
 </html>
